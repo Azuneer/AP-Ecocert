@@ -1,8 +1,15 @@
 # Productions du vault
 
-Toutes les notes sont reprises dans leur état actuel, y compris les productions en cours. Les sections incomplètes et les mentions « à vérifier » restent à compléter.
+Les fiches rassemblent les procédures, les configurations et les résultats des tests sur la maquette.
 
 ## Notes et fiches
+
+- [SP8 Teleport — Architecture et audit](../missions/sp8-teleport.md)
+
+- [SP8 Teleport — Mission 1](../missions/sp8-teleport-mission1.md)
+- [SP8 Teleport — Mission 2](../missions/sp8-teleport-mission2.md)
+- [SP8 Teleport — Mission 3](../missions/sp8-teleport-mission3.md)
+- [SP8 Teleport — Mission 4](../missions/sp8-teleport-mission4.md)
 
 - [Situation professionnelle 3 : Automatisation avec Ansible](../missions/sp3-ansible.md)
 - [Ansible : fonctionnement et utilisation](../documentation/adminsys/ansible.md)

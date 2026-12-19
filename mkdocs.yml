@@ -53,6 +53,11 @@ nav:
       - "Mission 3 : GLPI + NAS": missions/mission3.md
       - "Mission 4 : Architecture réseau": missions/mission4.md
       - "SP3 : Automatisation avec Ansible": missions/sp3-ansible.md
+      - "SP8 Teleport : architecture et audit": missions/sp8-teleport.md
+      - "SP8 Teleport : mission 1": missions/sp8-teleport-mission1.md
+      - "SP8 Teleport : mission 2": missions/sp8-teleport-mission2.md
+      - "SP8 Teleport : mission 3": missions/sp8-teleport-mission3.md
+      - "SP8 Teleport : mission 4": missions/sp8-teleport-mission4.md
       - "Fiche de recette Wi-Fi — Mission 4": missions/mission4-recette-wifi.md
       - "Fiche de recette – Mission 4 : Architecture réseau": missions/mission4-recette.md
   - Documentation:

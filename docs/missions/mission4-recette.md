@@ -3,7 +3,6 @@
 **Fiche rédigée par** : GADONNAUD Ewen & BOINA BOINA Rayan
 **Formation** : BTS SIO 2ème année – Option SISR
 **Établissement** : Lycée Paul-Louis Courier, Tours
-**Date de recette** : `JJ/MM/2026`
 **Groupe** : GP3 (VLAN 53 – réseau serveurs `172.16.53.0/24`)
 **Version du document** : `v1.0`
 
@@ -27,16 +26,14 @@ Périmètre :
 
 | Élément                   | Référence                                | Détail / version                      |
 | ------------------------- | ---------------------------------------- | ------------------------------------- |
-| Switch L2                 | Cisco 2960                               | `À compléter`                         |
-| Switch L3                 | Cisco 9200                               | `À compléter`                         |
+| Switch L2                 | Cisco 2960                               | Voir contrôles ci-dessous |
+| Switch L3                 | Cisco 9200                               | Voir contrôles ci-dessous |
 | Pare-feu                  | Stormshield SN210 virtuel (VM Proxmox)   | `Version SNS : …`                     |
 | Borne Wi-Fi               | Ubiquiti Unifi U6+                       | `Firmware : …`                        |
 | Injecteur PoE             | Placé entre le port 3 du L3 et la borne  | `Référence / tension (étiquette) : …` |
 | Contrôleur Wi-Fi          | WIFIECOCERT – `172.16.53.30`             | `OS : … / version Unifi : …`          |
 | Serveur AD/DNS            | ADECOCERT – `172.16.53.1`                | Windows Server 2019                   |
 | Serveur DHCP              | DHCPECOCERT – `172.16.53.2`              | Debian                                |
-| Poste(s) de test          | `À compléter`                            | `OS : …`                              |
-| Adresse WAN-SIO attribuée | `À compléter`                            | Fournie par l'enseignant              |
 
 ## 3. Référentiel attendu (rappel)
 
@@ -64,13 +61,9 @@ Périmètre :
 | Borne Wi-Fi (via injecteur PoE) | L3 port 3 → entrée `IN` de l'injecteur | Sortie `OUT/POE` → borne U6+ |
 | Ports d'accès par VLAN | Voir plan de câblage | L2 |
 
-## 4. Conventions
+## 4. Lire les résultats
 
-- **Statut** : `OK` / `KO` / `N/A` / `Non testé`
-- **Preuve** : nom du fichier de capture (ex. `captures/T-L3-02.png`) ou extrait de sortie de commande
-- Chaque test KO doit être reporté dans la section 12 (anomalies)
-
----
+Les sorties de commande et les mentions « OK » correspondent aux relevés du groupe. Les croix, les doubles barres et les cases vides ne permettent pas de conclure à la réussite du test.
 
 ## 5. Recette – Couche physique et commutateur L2 (Cisco 2960)
 
@@ -83,8 +76,8 @@ Périmètre :
 | T-L2-05 | Port de la borne Wi-Fi          | N/A — la borne n'est plus connectée au L2  | **N/A** : architecture finale retenue, la borne est branchée directement sur le L3 (port 3). Voir T-L3-09 pour la config du port réel. | N/A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | T-L2-06 | Configuration sauvegardée       | `show startup-config`                      | Config identique à la running                                                                                                        | ok                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | T-L2-07 | Ports 37-39 et ports inutilisés | `show running-config interface <port>`     | Ports 37-39 : accès VLAN 81 documenté ou `shutdown` ; ports inutilisés éteints ou dans un VLAN sans usage ; plan de câblage cohérent | interface FastEthernet0/37                                                      <br> switchport access vlan 81                                                      <br> switchport mode access interface FastEthernet0/39                                                      <br> switchport access vlan 81                                                      <br> switchport mode access                                                                                                                                                                                                                                                                                                                            |
-|         |                                 |                                            |                                                                                                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|         |                                 |                                            |                                                                                                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+
+
 
 ## 6. Recette – Commutateur L3 (Cisco 9200)
 

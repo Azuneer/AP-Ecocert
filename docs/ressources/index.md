@@ -38,7 +38,7 @@ Base documentaire commune au projet AP-ECOCERT.
 
     ---
 
-    Fiches, annexes, documents techniques et brouillons en cours.
+    Procédures, relevés de tests et documents techniques.
 
     [Consulter les productions](productions.md)
 

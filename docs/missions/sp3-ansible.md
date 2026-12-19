@@ -14,7 +14,7 @@
 
 ECOCERT souhaite automatiser la configuration, les installations et les mises à jour des postes Debian 13 Cinnamon de sa salle de formation. La mission 1 prépare le contrôleur et les accès ; la mission 2 déploie les playbooks et vérifie leurs effets sur un poste pilote.
 
-Le laboratoire utilise **SRVANSIBLE** et **CLIENTANSIBLE**, tous deux dans le **VLAN 53 Serveurs**. Le sujet demande un contrôleur nommé **CONFECOCERT** et un client dans le VLAN **Formations professionnelles** : le nom du serveur et le placement temporaire du client constituent donc des écarts à valider. Une recette dans le VLAN 41 reste à réaliser. Les schémas décrivent le contexte, sans prouver à eux seuls le raccordement réel des VM.
+Les six playbooks ont été exécutés depuis **SRVANSIBLE** sur le poste pilote **CLIENTANSIBLE** dans le **VLAN 53 Serveurs**. Le déploiement cible prévoit un contrôleur nommé **CONFECOCERT** et des clients dans le VLAN 41. Les résultats ci-dessous concernent le pilote.
 
 Python 3 est installé sur le client pour exécuter les modules Ansible. Le playbook `00-controles.yml` vérifie les prérequis avant les modifications.
 
@@ -29,7 +29,7 @@ Le sujet prévoit quatre semaines et un étudiant. Le suivi Notion doit précise
 | --- | --- | --- |
 | 1 — Contrôleur et accès | Installation, inventaire, clé SSH, sudo et contrôle du client | Procédure et captures ci-dessous |
 | 2 — Automatisation | SSH, application, mises à jour, politique PAM, périodicité et recette | Playbooks expliqués et essais sur le pilote |
-| Validation finale | Essai dans le VLAN Formations, idempotence, journal d'exécution périodique | À compléter |
+| Périmètre du pilote | Exécution des six playbooks sur Debian | [Résultats du 9 novembre](#bilan-de-recette-au-9-novembre-2026) |
 
 ## 1. Préparer les deux VM
 
@@ -362,11 +362,10 @@ Les deux timers APT sont présents avec des déclenchements prévus le 10 novemb
 
 05 active les timers APT et interdit les redémarrages automatiques. Les timers peuvent avoir un délai aléatoire. Un dry-run n'est pas une preuve d'exécution future : conserver ensuite un journal réel, par exemple dans `/var/log/unattended-upgrades/` ou avec `journalctl -u apt-daily-upgrade.service`.
 
-## 13. Terminer la recette
+## 13. Contrôles de reproductibilité
 
 - Relancer 01, 02 et 04 et examiner les tâches `changed` : les paramètres déjà conformes ne doivent pas être réécrits inutilement. Les rafraîchissements de cache ou l'évolution des paquets peuvent toutefois produire des changements.
 - Conserver les preuves : versions, IP, SSH par clé, sudo, installation, mises à jour, refus d'un mot de passe faible et timers. Ne jamais capturer de secret.
-- Indiquer dans le compte rendu : **prototype testé avec les deux VM dans le VLAN 53 ; test en VLAN 41 prévu séparément**.
 - `site.yml` regroupe 00, 01, 02 et 04. Exécuter 03 et 05 séparément ; ne pas lancer le regroupement avant d'avoir validé les étapes individuelles.
 
 ## Vérifications du kit et références

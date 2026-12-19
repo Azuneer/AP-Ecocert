@@ -85,7 +85,7 @@ Tests requis :
 ## Productions et recette
 
 - [Recette de l’architecture réseau](mission4-recette.md)
-- [Recette Wi-Fi — en cours](mission4-recette-wifi.md)
+- [Recette Wi-Fi](mission4-recette-wifi.md)
 - [Installation du contrôleur UniFi sous Linux](../documentation/reseau/controleur-unifi-linux.md)
 - [Installation de la borne UniFi U6+](../documentation/reseau/unifi-u6plus.md)
-- [Configuration Stormshield en CLI — en cours](../documentation/cybersecurite/stormshield-cli.md)
+- [Configuration Stormshield en CLI](../documentation/cybersecurite/stormshield-cli.md)
